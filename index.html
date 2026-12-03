@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>اعتکافی + نو</title>
+  
+  <!-- اسکریپت رسمی SDK برنامک ایتا -->
+  <script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+
+  <!-- فونت وزیرمتن -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #f37021;
+      --primary-gradient: linear-gradient(135deg, #ff8c42 0%, #f37021 100%);
+      --primary-glow: rgba(243, 112, 33, 0.32);
+      --bg-gradient: linear-gradient(180deg, #fffaf6 0%, #f8fafc 40%, #f1f5f9 100%);
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --text-dark: #0f172a;
+      --text-muted: #64748b;
+      --border-subtle: rgba(226, 232, 240, 0.9);
+      --shadow-premium: 0 10px 28px -4px rgba(15, 23, 42, 0.05), 0 2px 8px rgba(243, 112, 33, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 16px 36px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* هاله نوری در بالای صفحه برای پویایی تم */
+    body::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 320px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(243, 112, 33, 0.16) 0%, transparent 70%);
+      z-index: 0;
+      pointer-events: none;
+      animation: ambientPulse 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientPulse {
+      0% { transform: translateX(-50%) scale(0.9); opacity: 0.6; }
+      100% { transform: translateX(-50%) scale(1.15); opacity: 1; }
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* هدر ارگانیک با فرم نرم */
+    .hero-header {
+      position: relative;
+      text-align: center;
+      padding: 24px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      border-radius: 42px 30px 48px 36px;
+      background: radial-gradient(ellipse at 50% 30%, rgba(255, 237, 224, 0.85) 0%, rgba(255, 248, 242, 0.55) 60%, rgba(255, 255, 255, 0.2) 100%);
+      box-shadow: 
+        0 14px 34px -10px rgba(243, 112, 33, 0.12),
+        inset 0 0 0 1.5px rgba(255, 255, 255, 0.8),
+        inset 0 1px 16px rgba(243, 112, 33, 0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: headerDrop 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes headerDrop {
+      from { opacity: 0; transform: translateY(-24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo-container {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      padding: 4px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(243, 112, 33, 0.18);
+      border: 2px solid rgba(243, 112, 33, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2px;
+      animation: floatLogo 4.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatLogo {
+      0% { transform: translateY(0); box-shadow: 0 8px 22px rgba(243, 112, 33, 0.18); }
+      100% { transform: translateY(-7px); box-shadow: 0 16px 30px rgba(243, 112, 33, 0.26); }
+    }
+
+    .logo-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px 6px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(243, 112, 33, 0.25);
+      box-shadow: 0 4px 12px rgba(243, 112, 33, 0.08);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      position: relative;
+    }
+
+    .official-badge-icon {
+      width: 17px;
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #059669;
+      background: #ecfdf5;
+      border-radius: 50%;
+      padding: 2px;
+      position: relative;
+    }
+
+    /* نبض زنده برای بج رسمی */
+    .official-badge-icon::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      border: 1.5px solid #059669;
+      animation: badgePulse 2.4s ease-out infinite;
+    }
+
+    @keyframes badgePulse {
+      0% { transform: scale(1); opacity: 0.8; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .hero-header h1 {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--text-dark);
+      letter-spacing: -0.4px;
+      line-height: 1.45;
+    }
+
+    .hero-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.68;
+      max-width: 92%;
+    }
+
+    /* کارت‌ها */
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .channel-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow-premium);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    /* تأخیر ورود پلکانی (Stagger) */
+    .channel-card:nth-child(1) { animation-delay: 0.15s; }
+    .channel-card:nth-child(2) { animation-delay: 0.28s; }
+    .channel-card:nth-child(3) { animation-delay: 0.41s; }
+    .channel-card:nth-child(4) { animation-delay: 0.54s; }
+
+    @keyframes cardEntrance {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .channel-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(243, 112, 33, 0.35);
+      box-shadow: 0 14px 30px -4px rgba(243, 112, 33, 0.12), 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+
+    .channel-card:active {
+      transform: scale(0.985);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* کادر آیکون‌های سه‌بعدی اختصاصی */
+    .icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 6px;
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.08);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .channel-card:hover .icon-box {
+      transform: scale(1.1) rotate(-3deg);
+    }
+
+    .icon-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      animation: subtleFloat 3.6s ease-in-out infinite alternate;
+    }
+
+    .channel-card:nth-child(2) .icon-box img { animation-delay: 0.6s; }
+    .channel-card:nth-child(3) .icon-box img { animation-delay: 1.2s; }
+    .channel-card:nth-child(4) .icon-box img { animation-delay: 1.8s; }
+
+    @keyframes subtleFloat {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-4px) scale(1.04); }
+    }
+
+    .card-meta {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 3px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      transition: color 0.2s ease;
+    }
+
+    .channel-card:hover .card-title {
+      color: var(--primary);
+    }
+
+    .badge-status {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: transform 0.2s ease;
+    }
+
+    .channel-card:hover .badge-status {
+      transform: scale(1.05);
+    }
+
+    .badge-green { background: #ecfdf5; color: #059669; border: 1px solid rgba(5, 150, 105, 0.18); }
+    .badge-blue  { background: #eff6ff; color: #2563eb; border: 1px solid rgba(37, 99, 235, 0.18); }
+    .badge-purple{ background: #faf5ff; color: #9333ea; border: 1px solid rgba(147, 51, 234, 0.18); }
+    .badge-orange{ background: #fff7ed; color: #ea580c; border: 1px solid rgba(234, 88, 12, 0.18); }
+
+    .channel-handle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    .card-description {
+      font-size: 0.88rem;
+      line-height: 1.65;
+      color: #475569;
+      background: rgba(248, 250, 252, 0.85);
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    /* دکمه تم نارنجی اصلی با انعکاس نور پویا */
+    .btn-action {
+      position: relative;
+      background: var(--primary-gradient);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 18px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 5px 16px var(--primary-glow);
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+
+    /* برق نوری ملایم و دوره‌ای روی دکمه */
+    .btn-action::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -100%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.35) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      animation: btnShine 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .channel-card:nth-child(2) .btn-action::after { animation-delay: 1.25s; }
+    .channel-card:nth-child(3) .btn-action::after { animation-delay: 2.5s; }
+    .channel-card:nth-child(4) .btn-action::after { animation-delay: 3.75s; }
+
+    @keyframes btnShine {
+      0%, 70% { left: -100%; }
+      100% { left: 220%; }
+    }
+
+    .btn-action:hover {
+      box-shadow: 0 7px 22px rgba(243, 112, 33, 0.42);
+      transform: translateY(-1px);
+    }
+
+    .btn-action:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow: 0 2px 8px var(--primary-glow);
+    }
+
+    .btn-action svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.5;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .channel-card:hover .btn-action svg {
+      transform: translateX(-4px);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      line-height: 1.65;
+      opacity: 0;
+      animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.65s forwards;
+    }
+
+    .footer-handle {
+      color: var(--primary);
+      font-weight: 800;
+      direction: ltr;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-shell">
+    
+    <!-- سربرگ -->
+    <header class="hero-header">
+      <div class="logo-container">
+        <img class="logo-image" src="image.webp" alt="اعتکافی + نو">
+      </div>
+
+      <div class="brand-pill">
+        <span class="official-badge-icon">
+          <svg fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+          </svg>
+        </span>
+        سامانه رسمی ارتباطات
+      </div>
+      <h1>🌱 به اعتکافی + نو خوش اومدید!</h1>
+      <p>اینجا قراره برای اعتکافی عمیق‌تر و اثرگذارتر، کنار هم یاد بگیریم، ایده بگیریم و تجربه‌هامون رو به اشتراک بذاریم.</p>
+    </header>
+
+    <!-- لیست کارت‌ها -->
+    <section class="card-list">
+      
+      <!-- ۱: اهداف و مسیر -->
+      <article class="channel-card">
+        <div class="card-header">
+          <div class="icon-box">
+            <img src="icon_goals.png" alt="اهداف و مسیر">
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="card-title">🌱 اعتکافی + نو</span>
+              <span class="badge-status badge-orange">اهداف و مسیر</span>
+            </div>
+            <span class="channel-handle">@Etekafino/84</span>
+          </div>
+        </div>
+        <p class="card-description">
+          معرفی اهداف و مسیر کلی فعالیت کانال.
+        </p>
+        <button class="btn-action" onclick="openChannel('https://eitaa.com/Etekafino/84')">
+          <span>اهداف رو بهم نشون بده</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+        </button>
+      </article>
+
+      <!-- ۲: گنجینه محتوا -->
+      <article class="channel-card">
+        <div class="card-header">
+          <div class="icon-box">
+            <img src="icon_content.png" alt="گنجینه محتوا">
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="card-title">📚 گنجینه محتوا</span>
+              <span class="badge-status badge-blue">۴ محور جامع</span>
+            </div>
+            <span class="channel-handle">@Etekafino/101</span>
+          </div>
+        </div>
+        <p class="card-description">
+          مجموعه مطالب در چهار محور زمانه‌شناسی، بینش، مخاطب‌شناسی و راه‌کنش.
+        </p>
+        <button class="btn-action" onclick="openChannel('https://eitaa.com/Etekafino/101')">
+          <span>ورود به گنجینه محتوا</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+        </button>
+      </article>
+
+      <!-- ۳: راه‌کنش -->
+      <article class="channel-card">
+        <div class="card-header">
+          <div class="icon-box">
+            <img src="icon_ideas.png" alt="راه‌کنش">
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="card-title">💡 راه‌کنش (ایده‌های عملیاتی)</span>
+              <span class="badge-status badge-purple">تجربه میدانی</span>
+            </div>
+            <span class="channel-handle">@Etekafino/105</span>
+          </div>
+        </div>
+        <p class="card-description">
+          ایده‌ها و تجربه‌های اجرایی برای برنامه‌های اعتکاف.
+        </p>
+        <button class="btn-action" onclick="openChannel('https://eitaa.com/Etekafino/105')">
+          <span>مشاهده ایده‌های عملیاتی</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+        </button>
+      </article>
+
+      <!-- ۴: هم‌فکری و ارتباط -->
+      <article class="channel-card">
+        <div class="card-header">
+          <div class="icon-box">
+            <img src="icon_connect.png" alt="هم‌فکری و ارتباط">
+          </div>
+          <div class="card-meta">
+            <div class="card-title-row">
+              <span class="card-title">📩 هم‌فکری و ارتباط با ما</span>
+              <span class="badge-status badge-green">ارتباط مستقیم</span>
+            </div>
+            <span class="channel-handle">@Etekafino_admin</span>
+          </div>
+        </div>
+        <p class="card-description">
+          برای تبادل نظر، ارسال پیشنهادها و به‌اشتراک‌گذاری تجربه‌ها.
+        </p>
+        <button class="btn-action" onclick="openChannel('https://eitaa.com/Etekafino_admin')">
+          <span>ارتباط و ارسال پیشنهاد</span>
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+        </button>
+      </article>
+
+    </section>
+
+    <!-- فوتر زیرین -->
+    <footer class="footer">
+      <span>🤝 منتظر ایده‌ها و تجربه‌های ارزشمند شما هستیم؛ این مسیر با همراهی شما پربارتر می‌شه!</span>
+      <span class="footer-handle">⚜ @Etekafino</span>
+    </footer>
+
+  </main>
+
+  <script>
+    // آماده‌سازی برنامک در محیط ایتا
+    document.addEventListener("DOMContentLoaded", function () {
+      if (window.Eitaa && window.Eitaa.WebApp) {
+        window.Eitaa.WebApp.ready();
+        window.Eitaa.WebApp.expand();
+      }
+    });
+
+    // تابع ایمن باز کردن لینک‌ها
+    function openChannel(url) {
+      if (window.Eitaa && window.Eitaa.WebApp && typeof window.Eitaa.WebApp.openEitaaLink === 'function') {
+        window.Eitaa.WebApp.openEitaaLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    }
+  </script>
+</body>
+</html>
